@@ -543,16 +543,11 @@ fn types_compatible(declared: &str, detected: &str) -> bool {
     let cfb_backed = declared == "application/msword"
         || declared == "application/vnd.ms-excel"
         || declared.starts_with("application/vnd.ms-");
-    if cfb_backed
+    cfb_backed
         && matches!(
             detected,
             "application/x-cfb" | "application/vnd.ms-office" | "application/x-ole-storage"
         )
-    {
-        return true;
-    }
-
-    false
 }
 
 /// MIME-type allowlist.
