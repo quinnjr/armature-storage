@@ -9,6 +9,12 @@ Earlier changes are recorded in the workspace [`CHANGELOG.md`](../CHANGELOG.md).
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-04
+
+### Changed
+
+- AWS SDK moved to aws-config 1.13 (aws-sdk-s3 1.163); the `aws-smithy-types` `<1.7` cap is gone, so the AWS stack resolves aws-smithy-types 1.9 / aws-smithy-runtime 1.16 / aws-sigv4 1.6. This removes `pin-utils` (RUSTSEC-2026-0441) and the AWS path to `crypto-bigint` 0.5 (RUSTSEC-2026-0387) from the dependency graph. The direct `aws-smithy-types` dependency is dropped, so its implicit `aws-smithy-types` cargo feature no longer exists (`s3` is unchanged). The implicit `aws-smithy-types` cargo feature that the cap created is removed with it; it enabled nothing on its own (the AWS feature still pulls everything it needs).
+
 ## [0.5.0] - 2026-12-04
 
 ### Changed
